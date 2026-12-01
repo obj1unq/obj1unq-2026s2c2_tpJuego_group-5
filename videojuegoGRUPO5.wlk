@@ -1,3 +1,4 @@
+import cronometro.*
 import wollok.game.*
 import estado.*
 import juego.*
@@ -86,6 +87,14 @@ object alumno {
     //interaccion choco con el objeto fondo que esta en (0,0):
     method interaccionConObjetoEstetico(){}
     //interacciones futuras:
+
+    method serContenidoPorMultitud(cantidadTiempo){
+        
+    }
+
+    method irAlBorde(direccion){
+       spawn = game.at(direccion.posicionInicial(), position.y())
+    }
 
 }
 

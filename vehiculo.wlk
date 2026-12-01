@@ -32,22 +32,26 @@ class Vehiculo {
     }
 
     //mensaje de colisión contra el alumno
-    method interaccion(atropellado) {
-        atropellado.serAtropelladoPorVehiculo(self.vidasQueQuita())
+    method interaccion(alumno) {
+        alumno.serAtropelladoPorVehiculo(self.vidasQueQuita())
+        self.chocar(alumno)
     }
+
+    method chocar(alumno)
 }
 
 class Auto inherits Vehiculo {
-    override method intervaloEnMs() = 600
+    override method intervaloEnMs() = 600.randomUpTo(900)
     override method nombre() = "auto"
     override method vidasQueQuita() = 1
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1
+    override method chocar(alumno){}
 }
 
 class Moto inherits Vehiculo {
     var subiendo = true
-    override method intervaloEnMs() = 900
+    override method intervaloEnMs() = 300.randomUpTo(700)
     override method nombre() = "moto"
     override method vidasQueQuita() = 1
      override method movimiento(){
@@ -58,20 +62,37 @@ class Moto inherits Vehiculo {
         subiendo = !subiendo
         }
     override method cantidadPorViaje() = 1.randomUpTo(2)
+    override method chocar(alumno){}
 }
 
 class Camion inherits Vehiculo {
-    override method intervaloEnMs() = 700
+    override method intervaloEnMs() = 500.randomUpTo(700)
     override method nombre() = "camion"
     override method vidasQueQuita() = 2
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(2)
+    override method chocar(alumno){
+        alumno.irAlBorde(carril.direccion())
+    }
 }
     
 class Colectivo inherits Vehiculo {
-    override method intervaloEnMs() = 800
+    override method intervaloEnMs() = 1000.randomUpTo(1200)
     override method nombre() = "colectivo"
     override method vidasQueQuita() = 2
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(3)
+    override method chocar(alumno) {
+      
+    }
+}
+
+class Multitud inherits Vehiculo{
+    override method nombre() = "multidud"
+    override method vidasQueQuita() = 0
+    method tiempoQueQuita() = 5
+    override method interaccion(alumno){
+            alumno.serContenidoPorMultitud(self.tiempoQueQuita())
+    }
+    override method chocar(alumno){}
 }

@@ -9,7 +9,7 @@ class Carril {
     const generadorDeVehiculos
 
     method fila() = fila
-    method posicionInicial() = game.at(direccion.filaInicial(), fila)
+    method posicionInicial() = game.at(direccion.posicionInicial(), fila)
 
     method iniciarViaje() {
         const vehiculo = generadorDeVehiculos.nuevoVehiculoPara(self)

@@ -2,7 +2,7 @@ import wollok.game.*
 
 object cronometro {
     const property position = game.at(1, 9) //Ubicacion en el mapa
-    var tiempoRestante = 300 //Indica el timepo restante que durara en segundos. 5 minutos = 300 segundos
+    var property tiempoRestante = 80 //Indica el timepo restante que durara en segundos. 5 minutos = 300 segundos
 
     method text() {
         const segs = self.segundos()
@@ -34,4 +34,5 @@ object cronometro {
         game.say(self, "¡Tiempo agotado!")
         // Aquí se podria agregar algo mas interesante
     }
+
 }

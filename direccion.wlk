@@ -7,6 +7,7 @@ class Direccion{
     method texto()
     method mover(posicion)
     method puedeAvanzar(posicion)
+   
 
     method mensajeDeError() = "No se puede mover" + self.texto()
 
@@ -45,7 +46,7 @@ object izquierda inherits Direccion {
     override method mover(posicion) = posicion.left(1)
     override method puedeAvanzar(posicion) = posicion.x() > 0
 
-    method filaInicial() = tablero.filaInicialDerecha()
+    method posicionInicial() = tablero.filaInicialDerecha()
 }
 
 object derecha inherits Direccion {
@@ -54,7 +55,8 @@ object derecha inherits Direccion {
     override method mover(posicion) = posicion.right(1)
     override method puedeAvanzar(posicion) = posicion.x() < tablero.filaInicialDerecha()
 
-    method filaInicial() = tablero.filaInicialIzquierda()
+    method posicionInicial() = tablero.filaInicialIzquierda()
+
 }
 object arriba inherits Direccion {
     override method nombre() = "arriba"
