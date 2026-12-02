@@ -35,6 +35,7 @@ class Vehiculo {
     //mensaje de colisión contra el alumno
     method interaccion(alumno) {
         alumno.serAtropelladoPorVehiculo(self.vidasQueQuita())
+        self.chocar(alumno)
     }
 
     method chocar(alumno){alumno.volverAlInicio()}
@@ -72,6 +73,9 @@ class Camion inherits Vehiculo {
     override method vidasQueQuita() = 2
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(2)
+    override method chocar(alumno){
+        alumno.irAlBorde(carril.direccion())
+    }
 }
     
 class Colectivo inherits Vehiculo {
