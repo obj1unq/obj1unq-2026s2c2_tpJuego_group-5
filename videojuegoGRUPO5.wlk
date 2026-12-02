@@ -70,7 +70,7 @@ object alumno {
 	method interactuar(algo){
 		algo.interaccion(self)
     }
-    //interaccion con vehiculo: serAtropelladoPorVehiculo
+     //interaccion con vehiculo: serAtropelladoPorVehiculo
     method serAtropelladoPorVehiculo(vidasPerdidas) {
 		if (estado.cuantasVidasHay() - vidasPerdidas <= 0) {
 			vidasPerdidas.times({ n => self.descontarVida()})
@@ -89,7 +89,7 @@ object alumno {
     //interacciones futuras:
 
     method serContenidoPorMultitud(cantidadTiempo){
-        
+        cronometro.perderTiempo(cantidadTiempo)
     }
 
     method irAlBorde(direccion){
@@ -97,6 +97,7 @@ object alumno {
     }
 
 }
+
 
 
 // =====================================================================

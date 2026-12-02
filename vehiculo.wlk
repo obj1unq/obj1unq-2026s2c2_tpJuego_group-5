@@ -1,4 +1,5 @@
 import videojuegoGRUPO5.*
+import cronometro.*
 /*=====================================================================
   VEHICULO: clase abstracta que representa un vehiculo en el juego.
   ====================================================================*/
@@ -86,7 +87,7 @@ class Colectivo inherits Vehiculo {
       
     }
 }
-
+/*
 class Multitud inherits Vehiculo{
     override method nombre() = "multidud"
     override method vidasQueQuita() = 0
@@ -95,4 +96,26 @@ class Multitud inherits Vehiculo{
             alumno.serContenidoPorMultitud(self.tiempoQueQuita())
     }
     override method chocar(alumno){}
+}*/
+
+class Persona inherits Vehiculo {
+    const modelo                                  // 2, 3, 4 o 5
+
+    override method intervaloEnMs() = 500.randomUpTo(800)
+    override method nombre() = "persona"
+    override method image() = "personaje " + modelo.stringValue() + "_" + carril.direccion().nombre() + ".png"
+    override method vidasQueQuita() = 0
+    override method cantidadPorViaje() = 1
+    method tiempoQueQuita() = 5
+
+    override method movimiento() { self.movimientoBasico() }
+
+    override method interaccion(alumno) {
+        alumno.serContenidoPorMultitud(self.tiempoQueQuita())
+    }
+
+    override method chocar(alumno) {
+        cronometro.restar(self.tiempoQueQuita())
+
+    }
 }
