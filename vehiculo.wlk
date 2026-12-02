@@ -34,10 +34,8 @@ class Vehiculo {
     //mensaje de colisión contra el alumno
     method interaccion(alumno) {
         alumno.serAtropelladoPorVehiculo(self.vidasQueQuita())
-        self.chocar(alumno)
     }
 
-    method chocar(alumno)
 }
 
 class Auto inherits Vehiculo {
@@ -46,7 +44,6 @@ class Auto inherits Vehiculo {
     override method vidasQueQuita() = 1
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1
-    override method chocar(alumno){}
 }
 
 class Moto inherits Vehiculo {
@@ -62,7 +59,6 @@ class Moto inherits Vehiculo {
         subiendo = !subiendo
         }
     override method cantidadPorViaje() = 1.randomUpTo(2)
-    override method chocar(alumno){}
 }
 
 class Camion inherits Vehiculo {
@@ -71,9 +67,6 @@ class Camion inherits Vehiculo {
     override method vidasQueQuita() = 2
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(2)
-    override method chocar(alumno){
-        alumno.irAlBorde(carril.direccion())
-    }
 }
     
 class Colectivo inherits Vehiculo {
@@ -82,9 +75,6 @@ class Colectivo inherits Vehiculo {
     override method vidasQueQuita() = 2
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(3)
-    override method chocar(alumno) {
-      
-    }
 }
 
 class Multitud inherits Vehiculo{
@@ -94,5 +84,4 @@ class Multitud inherits Vehiculo{
     override method interaccion(alumno){
             alumno.serContenidoPorMultitud(self.tiempoQueQuita())
     }
-    override method chocar(alumno){}
 }

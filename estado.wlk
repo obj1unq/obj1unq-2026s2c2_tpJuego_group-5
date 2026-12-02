@@ -8,7 +8,6 @@ class EstadoPersonaje{
     const vida = salud
     method mover(alumno, direccion)
     method estaVivo()  
-    method vidaActual()
     method cuantasVidasHay() = vida.cuantasVidasHay()
     method opuesto()
 	method reiniciar()
@@ -19,24 +18,27 @@ object vivo inherits EstadoPersonaje {
         alumno.position(direccion.siguienteParaAlumno(alumno))
     }
 
-    override method vidaActual() {
-        vida.perderUnaVida()
-    }
-
     override method estaVivo() = true
     override method opuesto() = muerto
 
     override method reiniciar() {
         vida.recuperarTodas()
     }
+
+	method perderVidas(alumno,vidasPerdidas) {
+		if (self.cuantasVidasHay() <= vidasPerdidas) {
+			vida.perderTodas()
+			alumno.murio()
+		} else {
+            vidasPerdidas.times({ n => vida.perderUnaVida()})
+			alumno.volverAlInicio()
+        }
+	}
 }
 
 
 object muerto inherits EstadoPersonaje {
     override method mover(alumno, direccion){}
-    override method vidaActual() {
-        vida.perderUnaVida()
-    }
 
     override method estaVivo() = false
     override method opuesto() = vivo
@@ -72,7 +74,7 @@ class Vida{
 
 	//mensaje de colisión contra el alumno
 	method interaccion(alumno) {
-        alumno.paraDespues()
+        alumno.interaccionConObjetoEstetico()
     }
 }
 object salud {
@@ -102,6 +104,10 @@ object salud {
 	method recuperarTodas() {
 		vidas.forEach({ vida => vida.marcarComoRecuperada() })
 	}
+	method perderTodas() {
+		vidas.forEach({ vida => vida.marcarComoPerdida() })
+	}
+
 	/*metodos para recuperar vidas, idea a futuro:
 	method ganarUnaVida(){
 		self.validarGanarVida()
