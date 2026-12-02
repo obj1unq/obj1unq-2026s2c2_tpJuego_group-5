@@ -11,6 +11,7 @@ import juego.*
 
 object alumno {
     var property position = game.at(4,0)
+    var controles = controlesNormales
     var estado = vivo
     var spawn = game.at(4,0)
     var property objetivo = unq_Puerta  
@@ -48,6 +49,7 @@ object alumno {
 
      method empezarEn(posicion) {
         spawn = posicion
+        controles = controlesNormales
         self.volverAlInicio()
     }
 
@@ -57,13 +59,16 @@ object alumno {
 
 
 	method mover(direccion) {
-        estado.mover(self, direccion)
+        estado.mover(self, controles.mover(direccion))
     }
+
+    method invertirControles() { controles = controles.alternar() } 
 	
     method derrotado(){estado = muerto} 
 
     method reinicio() {
         estado.reiniciar()
+        controles = controlesNormales
         self.volverAlInicio()
     }
 	//interacciones con colisiones:
@@ -74,11 +79,9 @@ object alumno {
     method serAtropelladoPorVehiculo(vidasPerdidas) {
 		if (estado.cuantasVidasHay() - vidasPerdidas <= 0) {
 			vidasPerdidas.times({ n => self.descontarVida()})
-			self.volverAlInicio()
             self.anunciarDerrota()
 		} else {
             vidasPerdidas.times({ n => self.descontarVida()})
-			self.volverAlInicio()
         }
 	}
     //interaccion con vida:
@@ -88,14 +91,20 @@ object alumno {
     method interaccionConObjetoEstetico(){}
     //interacciones futuras:
 
-    method serContenidoPorMultitud(cantidadTiempo){
+   method serContenidoPorMultitud(cantidadTiempo){
         cronometro.perderTiempo(cantidadTiempo)
     }
 
     method irAlBorde(direccion){
-       spawn = game.at(direccion.posicionInicial(), position.y())
+       position = game.at(direccion.opuesto().posicionInicial(), position.y())
     }
 
+    method irAPosicionAleatoria() {                                    
+        position = game.at(0.randomUpTo(game.width()).truncate(0),
+                           0.randomUpTo(unq_Puerta.position().y()).truncate(0)
+        )
+
+    }
 }
 
 

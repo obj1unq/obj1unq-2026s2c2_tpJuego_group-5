@@ -66,3 +66,13 @@ class Nivel inherits Etapa {
         self.ambiente()                                                                 //esta linea es para que pueda llover
     }
 }
+
+object controlesNormales {
+    method mover(direccion) = direccion
+    method alternar() = controlesInvertidos
+}
+
+object controlesInvertidos {
+    method mover(direccion) = direccion.opuesto()
+    method alternar() = controlesNormales
+}

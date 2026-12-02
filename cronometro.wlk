@@ -28,6 +28,17 @@ object cronometro {
             self.tiempoAgotado()
         }
     }
+
+        method perderTiempo(segundos) {
+        tiempoRestante = (tiempoRestante - segundos).max(0)
+    }
+
+     method restar(tiempo){
+        if(tiempoRestante - tiempo <= 0){
+            tiempoRestante = 0
+        } else { tiempoRestante = tiempoRestante - tiempo}
+    }
+
         method perderTiempo(segundos) {
         tiempoRestante = (tiempoRestante - segundos).max(0)
     }

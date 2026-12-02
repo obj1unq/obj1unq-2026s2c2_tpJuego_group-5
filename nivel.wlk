@@ -65,7 +65,7 @@ object nivel3 inherits Nivel {
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [2, 3, 4, 5],
         tiempoDeEspera = 3000,
-        tipoDeFabrica = fabricaDePersonas                                  //en el nivel 3 (adentro de la UNQ) en vez de vehiculos hay personas
+        tipoDeFabrica = fabricaDePersonas   
     )
     override method cantidadDeCarriles() = 4
     override method siguienteEtapa() = menuPrincipal

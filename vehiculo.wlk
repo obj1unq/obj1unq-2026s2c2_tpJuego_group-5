@@ -38,7 +38,7 @@ class Vehiculo {
         self.chocar(alumno)
     }
 
-    method chocar(alumno)
+    method chocar(alumno){alumno.volverAlInicio()}
 }
 
 class Auto inherits Vehiculo {
@@ -47,7 +47,6 @@ class Auto inherits Vehiculo {
     override method vidasQueQuita() = 1
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1
-    override method chocar(alumno){}
 }
 
 class Moto inherits Vehiculo {
@@ -63,7 +62,9 @@ class Moto inherits Vehiculo {
         subiendo = !subiendo
         }
     override method cantidadPorViaje() = 1.randomUpTo(2)
-    override method chocar(alumno){}
+     override method chocar(alumno){          
+        alumno.invertirControles()
+    }
 }
 
 class Camion inherits Vehiculo {
@@ -83,20 +84,8 @@ class Colectivo inherits Vehiculo {
     override method vidasQueQuita() = 2
     override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(3)
-    override method chocar(alumno) {
-      
-    }
+    override method chocar(alumno){alumno.irAPosicionAleatoria()}
 }
-/*
-class Multitud inherits Vehiculo{
-    override method nombre() = "multidud"
-    override method vidasQueQuita() = 0
-    method tiempoQueQuita() = 5
-    override method interaccion(alumno){
-            alumno.serContenidoPorMultitud(self.tiempoQueQuita())
-    }
-    override method chocar(alumno){}
-}*/
 
 class Persona inherits Vehiculo {
     const modelo                                  // 2, 3, 4 o 5
