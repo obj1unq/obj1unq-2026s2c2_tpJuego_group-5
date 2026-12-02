@@ -13,7 +13,7 @@ object alumno {
     var property position = game.at(4,0)
     var controles = controlesNormales
     var estado = vivo
-    var spawn = game.at(4,0)
+    var property spawn = game.at(4,0)
     var property objetivo = unq_Puerta  
 	var tieneParaguas = false                               //se agrego para configurar el paraguas
     var paraguasAbierto = false                             //se agrego para configurar el paraguas
@@ -37,23 +37,21 @@ object alumno {
         if (tieneParaguas) { paraguasAbierto = !paraguasAbierto }                               //hasta aca necesita para implementar el paraguas
     }
     
-    
-    method descontarVida(){
-		estado.vidaActual()
-	}
 
+    method murio(){
+        estado = muerto
+        self.anunciarDerrota()
+        self.volverAlInicio()
+    } 
 	method anunciarDerrota() {
         game.say(self, "me morí") 
-        self.derrotado()
 	}
 
      method empezarEn(posicion) {
         spawn = posicion
         controles = controlesNormales
         self.volverAlInicio()
-    }
-
-    method spawn(_spawn) {spawn = _spawn} 
+    } 
 
 	method volverAlInicio() {position = spawn}
 
@@ -64,7 +62,6 @@ object alumno {
 
     method invertirControles() { controles = controles.alternar() } 
 	
-    method derrotado(){estado = muerto} 
 
     method reinicio() {
         estado.reiniciar()
@@ -77,15 +74,8 @@ object alumno {
     }
      //interaccion con vehiculo: serAtropelladoPorVehiculo
     method serAtropelladoPorVehiculo(vidasPerdidas) {
-		if (estado.cuantasVidasHay() - vidasPerdidas <= 0) {
-			vidasPerdidas.times({ n => self.descontarVida()})
-            self.anunciarDerrota()
-		} else {
-            vidasPerdidas.times({ n => self.descontarVida()})
-        }
+		estado.perderVidas(self,vidasPerdidas)
 	}
-    //interaccion con vida:
-    method paraDespues(){}
 
     //interaccion choco con el objeto fondo que esta en (0,0):
     method interaccionConObjetoEstetico(){}
