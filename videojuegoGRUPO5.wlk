@@ -91,8 +91,8 @@ object alumno {
     method interaccionConObjetoEstetico(){}
     //interacciones futuras:
 
-    method serContenidoPorMultitud(cantidadTiempo){
-        
+   method serContenidoPorMultitud(cantidadTiempo){
+        cronometro.perderTiempo(cantidadTiempo)
     }
 
     method irAlBorde(direccion){

@@ -29,6 +29,16 @@ object cronometro {
         }
     }
 
+        method perderTiempo(segundos) {
+        tiempoRestante = (tiempoRestante - segundos).max(0)
+    }
+
+     method restar(tiempo){
+        if(tiempoRestante - tiempo <= 0){
+            tiempoRestante = 0
+        } else { tiempoRestante = tiempoRestante - tiempo}
+    }
+
     method tiempoAgotado() {
         game.removeTickEvent("descontarTiempo") //Clave para eliminar el tick de iniciar()
         game.say(self, "¡Tiempo agotado!")

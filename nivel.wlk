@@ -65,7 +65,7 @@ object nivel3 inherits Nivel {
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [2, 3, 4, 5],
         tiempoDeEspera = 3000,
-        tipoDeFabrica = new FabricaMixta(fabricas = [fabricaDeAutos, fabricaDeCamiones, fabricaDeMotos, fabricaDeColectivos])      //la fabrica es de motos, autos, camiones y colectivos 
+        tipoDeFabrica = fabricaDePersonas   
     )
     override method cantidadDeCarriles() = 4
     override method siguienteEtapa() = menuPrincipal
