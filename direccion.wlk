@@ -7,7 +7,7 @@ class Direccion{
     method texto()
     method mover(posicion)
     method puedeAvanzar(posicion)
-   
+    method opuesto()
 
     method mensajeDeError() = "No se puede mover" + self.texto()
 
@@ -45,6 +45,8 @@ object izquierda inherits Direccion {
     override method texto() = "a la izquierda"
     override method mover(posicion) = posicion.left(1)
     override method puedeAvanzar(posicion) = posicion.x() > 0
+    override method opuesto() = derecha
+
 
     method posicionInicial() = tablero.filaInicialDerecha()
 }
@@ -54,6 +56,7 @@ object derecha inherits Direccion {
     override method texto() = "a la derecha"
     override method mover(posicion) = posicion.right(1)
     override method puedeAvanzar(posicion) = posicion.x() < tablero.filaInicialDerecha()
+    override method opuesto() = izquierda
 
     method posicionInicial() = tablero.filaInicialIzquierda()
 
@@ -67,12 +70,14 @@ object arriba inherits Direccion {
     override method puedeAvanzarParaAlumno(posicion) = posicion.y() < 6
     override method limiteSuperiorParaAlumno(posicion) =
         posicion.y() == 5 && (posicion.x().between(0, 4) || posicion.x().between(6, 9))
+         override method opuesto() = abajo
 }
 object abajo inherits Direccion {
     override method nombre() = "abajo"
     override method texto() = "hacia abajo"
     override method mover(posicion) = posicion.down(1)
     override method puedeAvanzar(posicion) = posicion.y() > 0
+    override method opuesto() = arriba
 
     // abajo no tiene límite superior
     override method limiteSuperiorParaAlumno(posicion) = false
