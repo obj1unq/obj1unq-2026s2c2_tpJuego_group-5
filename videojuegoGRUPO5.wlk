@@ -115,12 +115,12 @@ object alumno {
 object unq_Puerta {
     var property position = game.at(5,6)
     var llegando = false
-
+    var property mensajeDeLlegada = "¡Llegué a la UNQ!"                         //nueva variable
     method agregarObjetivo(){}
     method interaccion(macaquito) {
         if (macaquito.objetivo() == self && !llegando) {
             llegando = true
-            game.say(macaquito, "¡Llegué a la UNQ!")
+            game.say(macaquito, mensajeDeLlegada)
             game.schedule(2500, { => llegando = false                           //aca espera un poco, para que se vea que el personaje dice que llego a la unq
                 gestorDeEtapas.avanzar()
             })
@@ -140,3 +140,20 @@ object apuntes{
         macaquito.spawn(macaquito.position())
         }
 }
+
+object puerta_Aula {
+    var property position = game.at(5,8)
+    var llegando = false
+    var property mensajeDeLlegada = "¡Llegué al Aula!"                         //nueva variable
+    method agregarObjetivo(){}
+    method interaccion(macaquito) {
+        if (macaquito.objetivo() == self && !llegando) {
+            llegando = true
+            game.say(macaquito, mensajeDeLlegada)
+            game.schedule(2500, { => llegando = false                           //aca espera un poco, para que se vea que el personaje dice que llego a la unq
+                gestorDeEtapas.avanzar()
+            })
+        }
+    }
+}
+

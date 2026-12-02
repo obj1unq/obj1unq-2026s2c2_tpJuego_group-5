@@ -68,10 +68,9 @@ object nivel3 inherits Nivel {
         tipoDeFabrica = fabricaDePersonas   
     )
     override method cantidadDeCarriles() = 4
-    override method siguienteEtapa() = menuPrincipal
-    override method objetivo() = unq_Puerta
-
-    //Agrego cronometro al unico nivel que lo tiene
+    override method siguienteEtapa() = pantallaFinal
+    override method objetivo() = puerta_Aula
+   
     override method configurar(){
         super()
         cronometro.iniciar()

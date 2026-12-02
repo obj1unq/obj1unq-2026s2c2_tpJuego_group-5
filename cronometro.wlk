@@ -13,7 +13,7 @@ object cronometro {
     method segundosFormateados(segundo) = if (segundo < 10) {"0" + segundo.stringValue() }else {segundo.stringValue()}
     method segundos() = tiempoRestante.rem(60)
 
-    method textColor() = "FFFFFFFF" // Color del texto. Por el momento Texto en blanco 
+    method textColor() = "#FF0000" // Color del texto. Por el momento Texto en blanco 
 
     method iniciar() {
         game.addVisual(self)

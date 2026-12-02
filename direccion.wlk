@@ -1,4 +1,5 @@
 import worldUNQ.*
+import videojuegoGRUPO5.*
 // =====================================================================
 //  DIRECCIONES del PERSONAJE PRINCIPAL. Tambien son usadas para Carriles/Vehiculos
 // =====================================================================
@@ -8,7 +9,8 @@ class Direccion{
     method mover(posicion)
     method puedeAvanzar(posicion)
     method opuesto()
-
+    
+    
     method mensajeDeError() = "No se puede mover" + self.texto()
 
       method siguiente(posicion) {
@@ -36,7 +38,7 @@ class Direccion{
 
        method puedeAvanzarParaAlumno(posicion) = self.puedeAvanzar(posicion)
 
-        method limiteSuperiorParaAlumno(posicion) = posicion.y() == 6
+        method limiteSuperiorParaAlumno(posicion) = posicion.y() == unq_Puerta.position().y()
     
 }
 
@@ -67,9 +69,9 @@ object arriba inherits Direccion {
     override method mover(posicion) = posicion.up(1)
     override method puedeAvanzar(posicion) = posicion.y() < tablero.topeTablero()
 
-    override method puedeAvanzarParaAlumno(posicion) = posicion.y() < 6
-    override method limiteSuperiorParaAlumno(posicion) =
-        posicion.y() == 5 && (posicion.x().between(0, 4) || posicion.x().between(6, 9))
+    override method puedeAvanzarParaAlumno(posicion) = posicion.y() <= 8
+    override method limiteSuperiorParaAlumno(posicion) = posicion.y()==8 and posicion.x()==5
+    //posicion.y() == unq_Puerta.position().y() - 1 && posicion.x() != unq_Puerta.position().x()
         override method opuesto() = abajo
 }
 object abajo inherits Direccion {

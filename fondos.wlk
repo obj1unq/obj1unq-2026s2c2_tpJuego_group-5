@@ -37,3 +37,6 @@ object fondoDescriptivoNivel3 inherits ImagenFondo {
 object fondoNivel3 inherits ImagenFondo {
     override method image() = "pasillo.png"
 }
+object pantallaFinal inherits ImagenFondo {
+    override method image() = "pantallaFinal.png"
+}

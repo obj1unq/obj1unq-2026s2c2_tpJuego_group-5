@@ -45,6 +45,7 @@ class Nivel inherits Etapa {
     method ambiente() {}      // por defecto, sin efectos
     method objetivo()
 
+
     override method configurar() {
         self.generadorDeCarriles().generar(self.cantidadDeCarriles())
         alumno.objetivo(self.objetivo())
@@ -52,7 +53,10 @@ class Nivel inherits Etapa {
         alumno.empezarEn(self.spawnAlumno()) 
         salud.iniciar()
         game.addVisual(alumno)
+        //game.addVisual(unq_Puerta)
         game.addVisual(unq_Puerta)
+       
+
         game.onCollideDo(alumno, { algo => alumno.interactuar(algo) })
         self.objetivo().agregarObjetivo()
 
