@@ -169,13 +169,14 @@ method position()
 
 class Puerta inherits Objetivo {
     override method interaccion(macaquito) {
-        if (macaquito.objetivo() == self && self.llego(macaquito)) {
+        if (self.llegoALaPuerta(macaquito)) {
             game.say(macaquito, self.mensajeDeLlegada())
             game.schedule(1500, {gestorDeEtapas.avanzar()})
         }
     }
 
-    method llego(macaquito) = macaquito.position() == self.position() 
+    method llegoALaPuerta(macaquito) = macaquito.position() == self.position() && macaquito.objetivo() == self
+    //me interesa saber que llegó a la puerta solamente cuando es su objetivo entonces verifico los 2 juntos
 }
 
 object unq_Puerta inherits Puerta {
