@@ -78,15 +78,8 @@ object alumno {
     }
      //interaccion con vehiculo: serAtropelladoPorVehiculo
     method serAtropelladoPorVehiculo(vidasPerdidas) {
-		if (estado.cuantasVidasHay() - vidasPerdidas <= 0) {
-			vidasPerdidas.times({ n => self.descontarVida()})
-            self.anunciarDerrota()
-		} else {
-            vidasPerdidas.times({ n => self.descontarVida()})
-        }
+		estado.perderVidas(self,vidasPerdidas)
 	}
-    //interaccion con vida:
-    method paraDespues(){}
 
     //interaccion choco con el objeto fondo que esta en (0,0):
     method interaccionConObjetoEstetico(){}
