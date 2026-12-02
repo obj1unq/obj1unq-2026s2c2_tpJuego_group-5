@@ -106,7 +106,7 @@ object unq_Puerta {
         if (macaquito.objetivo() == self && !llegando) {
             llegando = true
             game.say(macaquito, mensajeDeLlegada)
-            game.schedule(2500, { => llegando = false                           //aca espera un poco, para que se vea que el personaje dice que llego a la unq
+            game.schedule(1500, { => llegando = false                           //aca espera un poco, para que se vea que el personaje dice que llego a la unq
                 gestorDeEtapas.avanzar()
             })
         }

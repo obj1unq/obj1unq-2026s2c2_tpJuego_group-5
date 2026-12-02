@@ -4,7 +4,7 @@ import wollok.game.*
 
 object cronometro {
     const property position = game.at(1, 9) //Ubicacion del cronometro
-    const tiempoInicial = 80 //Indica el timepo restante que durara en segundos. 1:20 minutos
+    const tiempoInicial = 30 //Indica el timepo restante que durara en segundos. 30 segundos
     var property tiempoRestante = tiempoInicial
 
     method text() {
@@ -29,7 +29,8 @@ object cronometro {
         if (tiempoRestante > 0) {
             tiempoRestante -= 1
         } else {
-            self.tiempoAgotado()
+            game.schedule(800, {self.tiempoAgotado()})
+            //self.tiempoAgotado()
         }
     }
 

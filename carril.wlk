@@ -62,7 +62,6 @@ class Generador {
 
 class FabricaMixta {                                                                                    //esta fabrica crea autos en el carril, pero se pueden sumar y restar de a uno
     const fabricas
-
     method nuevoVehiculoPara(carril) = fabricas.anyOne().nuevoVehiculoPara(carril)
 }
 

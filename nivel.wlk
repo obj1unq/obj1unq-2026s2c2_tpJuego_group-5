@@ -22,7 +22,7 @@ object nivel1 inherits Nivel {
     override method fondo() = fondoNivel1
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [1, 2, 3, 4],
-        tiempoDeEspera = 1000,
+        tiempoDeEspera = 500,
         tipoDeFabrica = new FabricaMixta(fabricas = [fabricaDeAutos, fabricaDeCamiones])        // la fabrica solo es de autos y camiones
     )
     override method cantidadDeCarriles() = 4
@@ -45,7 +45,7 @@ object nivel2 inherits Nivel {
     override method fondo() = fondoNivel1
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [ 1, 2, 3, 4],
-        tiempoDeEspera = 800,
+        tiempoDeEspera = 300,
         tipoDeFabrica = new FabricaMixta(fabricas = [fabricaDeAutos, fabricaDeCamiones, fabricaDeMotos, fabricaDeColectivos])        //la fabrica es de motos, autos, camiones y colectivos
     )
     override method cantidadDeCarriles() = 3
@@ -66,7 +66,7 @@ object nivel3 inherits Nivel {
     override method fondo() = fondoNivel3
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [2, 3, 4, 5],
-        tiempoDeEspera = 500,
+        tiempoDeEspera = 75,
         tipoDeFabrica = fabricaDePersonas   
     )
     override method cantidadDeCarriles() = 4

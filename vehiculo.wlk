@@ -4,7 +4,7 @@ import cronometro.*
   VEHICULO: clase abstracta que representa un vehiculo en el juego.
   ====================================================================*/
 
-class Vehiculo {
+class Obstaculo {
     const carril
     var property position = carril.posicionInicial()
     const tick = game.tick(self.intervaloEnMs(), { self.avanzar() }, false)
@@ -12,7 +12,7 @@ class Vehiculo {
     method intervaloEnMs()
     method nombre()
     method vidasQueQuita()
-    method movimiento()
+    method movimiento(){position = carril.direccion().siguiente(position)}
     method cantidadPorViaje()
 
     method image() = self.nombre() + "_" + carril.direccion().nombre() + ".png"
@@ -28,10 +28,6 @@ class Vehiculo {
         }
     }
 
-    method movimientoBasico(){
-        position = carril.direccion().siguiente(position)
-    }
-
     //mensaje de colisión contra el alumno
     method interaccion(alumno) {
         alumno.serAtropelladoPorVehiculo(self.vidasQueQuita())
@@ -41,17 +37,16 @@ class Vehiculo {
     method chocar(alumno){alumno.volverAlInicio()}
 }
 
-class Auto inherits Vehiculo {
-    override method intervaloEnMs() = 600.randomUpTo(900)
+class Auto inherits Obstaculo {
+    override method intervaloEnMs() = 200.randomUpTo(500)
     override method nombre() = "auto"
     override method vidasQueQuita() = 1
-    override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1
 }
 
-class Moto inherits Vehiculo {
+class Moto inherits Obstaculo {
     var subiendo = true
-    override method intervaloEnMs() = 300.randomUpTo(700)
+    override method intervaloEnMs() = 190.randomUpTo(320)
     override method nombre() = "moto"
     override method vidasQueQuita() = 1
      override method movimiento(){
@@ -67,37 +62,34 @@ class Moto inherits Vehiculo {
     }
 }
 
-class Camion inherits Vehiculo {
-    override method intervaloEnMs() = 500.randomUpTo(700)
+class Camion inherits Obstaculo {
+    override method intervaloEnMs() = 300.randomUpTo(600)
     override method nombre() = "camion"
     override method vidasQueQuita() = 2
-    override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(2)
     override method chocar(alumno){
         alumno.irAlBorde(carril.direccion())
     }
 }
     
-class Colectivo inherits Vehiculo {
-    override method intervaloEnMs() = 1000.randomUpTo(1200)
+class Colectivo inherits Obstaculo {
+    override method intervaloEnMs() = 400.randomUpTo(800)
     override method nombre() = "colectivo"
     override method vidasQueQuita() = 2
-    override method movimiento(){ self.movimientoBasico() }
     override method cantidadPorViaje() = 1.randomUpTo(3)
     override method chocar(alumno){alumno.irAPosicionAleatoria()}
 }
 
-class Persona inherits Vehiculo {
+class Persona inherits Obstaculo {
     const modelo                                  // 2, 3, 4 o 5
 
-    override method intervaloEnMs() = 500.randomUpTo(800)
+    override method intervaloEnMs() = 200.randomUpTo(500)
     override method nombre() = "persona"
     override method image() = "personaje " + modelo.stringValue() + "_" + carril.direccion().nombre() + ".png"
     override method vidasQueQuita() = 0
     override method cantidadPorViaje() = 1
     method tiempoQueQuita() = 5
 
-    override method movimiento() { self.movimientoBasico() }
 
     override method interaccion(alumno) {
         alumno.serContenidoPorMultitud(self.tiempoQueQuita())

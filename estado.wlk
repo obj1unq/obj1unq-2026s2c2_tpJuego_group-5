@@ -113,12 +113,10 @@ object salud {
 //Objetos de tipo estadoDeVida que son usados por salud
 object sinVida{
 	method nombreDeVida() = "muerto"
-	
 	method estaPerdida() = true
 }
 
 object conVida{
 	method nombreDeVida() = "vivo"
-	
 	method estaPerdida() = false
 }
