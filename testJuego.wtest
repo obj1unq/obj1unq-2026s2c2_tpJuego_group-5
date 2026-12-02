@@ -247,5 +247,6 @@ describe "Salud y Vida" {
 		assert.notThat(vida.estaPerdida())
 		assert.equals("vivo.png", vida.image())
 	}
+
 }
 

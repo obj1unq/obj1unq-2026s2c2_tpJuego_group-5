@@ -3,7 +3,6 @@ import wollok.game.*
 import estado.*
 import juego.*
 
-
 // =====================================================================
 //  ALUMNO: PERSONAJE PRINCIPAL
 // =====================================================================
@@ -97,6 +96,7 @@ object alumno {
 // =====================================================================
 //  META: FINAL DEL JUEGO
 // =====================================================================
+/*
 object unq_Puerta {
     var property position = game.at(5,6)
     var llegando = false
@@ -143,3 +143,50 @@ object puerta_Aula {
     }
 }
 
+*/
+
+
+object apuntes inherits Objetivo{
+override method mensajeDeLlegada() = "tengo los apuntes y el paraguas (P), ahora puedo ir a rendir"
+method image() = "paraguas-apuntes.png"   
+override method interaccion(macaquito){
+        game.removeVisual(self)
+        macaquito.conseguirParaguas() 
+        game.say(macaquito, self.mensajeDeLlegada())
+         macaquito.objetivo(unq_Puerta)
+        macaquito.objetivo().agregarObjetivo()
+        macaquito.spawn(macaquito.position())
+    }
+override method position() = game.at(2,0)
+}
+
+class Objetivo{
+method mensajeDeLlegada()
+method agregarObjetivo(){game.addVisual(self)}
+method interaccion(macaquito)
+method position()
+}
+
+class Puerta inherits Objetivo {
+    var llegando = false
+    override method interaccion(macaquito) {
+        if (macaquito.objetivo() == self && !llegando) {
+            llegando = true
+            game.say(macaquito, self.mensajeDeLlegada())
+            game.schedule(1500, { =>
+                llegando =  false
+                gestorDeEtapas.avanzar()
+            })
+        }
+    }
+}
+
+object unq_Puerta inherits Puerta {
+    override method position() = game.at(5, 6)
+    override method mensajeDeLlegada() = "¡Llegué a la UNQ!"
+}
+
+object puerta_Aula inherits Puerta {
+    override method position() = game.at(5, 8)
+    override method mensajeDeLlegada() = "¡Llegué al Aula!"
+}
