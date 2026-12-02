@@ -11,6 +11,7 @@ import juego.*
 
 object alumno {
     var property position = game.at(4,0)
+    var property salida = unq_Puerta
     var controles = controlesNormales
     var estado = vivo
     var spawn = game.at(4,0)
@@ -101,7 +102,7 @@ object alumno {
 
     method irAPosicionAleatoria() {                                    
         position = game.at(0.randomUpTo(game.width()).truncate(0),
-                           0.randomUpTo(unq_Puerta.position().y()).truncate(0)
+                           0.randomUpTo(salida.position().y()).truncate(0)
         )
 
     }
@@ -116,7 +117,7 @@ object unq_Puerta {
     var property position = game.at(5,6)
     var llegando = false
     var property mensajeDeLlegada = "¡Llegué a la UNQ!"                         //nueva variable
-    method agregarObjetivo(){}
+    method agregarObjetivo(){game.addVisual(self)}
     method interaccion(macaquito) {
         if (macaquito.objetivo() == self && !llegando) {
             llegando = true
@@ -137,6 +138,7 @@ object apuntes{
         macaquito.conseguirParaguas()                                           //cambia el estado 
         game.say(macaquito, "tengo los apuntes y el paraguas (P), ahora puedo ir a rendir")
         macaquito.objetivo(unq_Puerta)
+        macaquito.objetivo().agregarObjetivo()
         macaquito.spawn(macaquito.position())
         }
 }
@@ -145,7 +147,7 @@ object puerta_Aula {
     var property position = game.at(5,8)
     var llegando = false
     var property mensajeDeLlegada = "¡Llegué al Aula!"                         //nueva variable
-    method agregarObjetivo(){}
+    method agregarObjetivo(){game.addVisual(self)}
     method interaccion(macaquito) {
         if (macaquito.objetivo() == self && !llegando) {
             llegando = true

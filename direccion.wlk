@@ -1,5 +1,7 @@
 import worldUNQ.*
 import videojuegoGRUPO5.*
+import nivel.*
+import juego.*
 // =====================================================================
 //  DIRECCIONES del PERSONAJE PRINCIPAL. Tambien son usadas para Carriles/Vehiculos
 // =====================================================================
@@ -25,20 +27,19 @@ class Direccion{
     }
 
       method siguienteParaAlumno(alumno) {
-        const posicion = alumno.position()
-        self.validarSiguienteParaAlumno(posicion)
-        return self.mover(posicion)
+        self.validarSiguienteParaAlumno(alumno)
+        return self.mover(alumno.position())
     }
 
-      method validarSiguienteParaAlumno(posicion) {
-        if (!self.puedeAvanzarParaAlumno(posicion) || self.limiteSuperiorParaAlumno(posicion)) {
+      method validarSiguienteParaAlumno(alumno) {
+        if (!self.puedeAvanzarParaAlumno(alumno) || self.limiteSuperiorParaAlumno(alumno)) {
             self.error(self.mensajeDeError())
         }
       }  
 
-       method puedeAvanzarParaAlumno(posicion) = self.puedeAvanzar(posicion)
+       method puedeAvanzarParaAlumno(alumno) = self.puedeAvanzar(alumno.position())
 
-        method limiteSuperiorParaAlumno(posicion) = posicion.y() == unq_Puerta.position().y()
+        method limiteSuperiorParaAlumno(alumno) = alumno.position().y() == alumno.salida().position().y()
     
 }
 
@@ -69,10 +70,12 @@ object arriba inherits Direccion {
     override method mover(posicion) = posicion.up(1)
     override method puedeAvanzar(posicion) = posicion.y() < tablero.topeTablero()
 
-    override method puedeAvanzarParaAlumno(posicion) = posicion.y() <= 8
-    override method limiteSuperiorParaAlumno(posicion) = posicion.y()==8 and posicion.x()==5
-    //posicion.y() == unq_Puerta.position().y() - 1 && posicion.x() != unq_Puerta.position().x()
-        override method opuesto() = abajo
+    override method puedeAvanzarParaAlumno(alumno) = alumno.position().y() < alumno.salida().position().y()
+    override method limiteSuperiorParaAlumno(alumno) {
+        const salida = alumno.salida().position()
+        return alumno.position().y() == salida.y() - 1 && alumno.position().x() != salida.x()
+    }
+    override method opuesto() = abajo
 }
 object abajo inherits Direccion {
     override method nombre() = "abajo"

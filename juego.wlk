@@ -15,9 +15,13 @@ object gestorDeEtapas {
     }
 
     method avanzar() {
-        game.clear()
-        etapaActual = etapaActual.siguienteEtapa()
-        etapaActual.empezar()
+         self.irA(etapaActual.siguienteEtapa())
+    }
+
+    method irA(etapa) {
+    game.clear()
+    etapaActual = etapa
+    etapaActual.empezar()
     }
 }
 
@@ -42,23 +46,25 @@ class Nivel inherits Etapa {
     method generadorDeCarriles()
     method cantidadDeCarriles()
     method spawnAlumno() = game.at(4,0)
-    method ambiente() {}      // por defecto, sin efectos
+    method ambiente(){}      // por defecto, sin efectos
     method objetivo()
-
+    method salida()
 
     override method configurar() {
         self.generadorDeCarriles().generar(self.cantidadDeCarriles())
         alumno.objetivo(self.objetivo())
+        alumno.salida(self.salida())  
         alumno.sinParaguas()                                                            //cada nivel arranca sin paraguas
         alumno.empezarEn(self.spawnAlumno()) 
         salud.iniciar()
         game.addVisual(alumno)
+        self.objetivo().agregarObjetivo()
+        //game.addVisual(puerta_Aula)
         //game.addVisual(unq_Puerta)
-        game.addVisual(unq_Puerta)
        
 
         game.onCollideDo(alumno, { algo => alumno.interactuar(algo) })
-        self.objetivo().agregarObjetivo()
+        
 
         keyboard.left().onPressDo({ alumno.mover(izquierda) })
         keyboard.right().onPressDo({ alumno.mover(derecha) })

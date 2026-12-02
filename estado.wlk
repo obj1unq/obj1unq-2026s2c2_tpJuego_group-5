@@ -102,19 +102,6 @@ object salud {
 	method recuperarTodas() {
 		vidas.forEach({ vida => vida.marcarComoRecuperada() })
 	}
-	/*metodos para recuperar vidas, idea a futuro:
-	method ganarUnaVida(){
-		self.validarGanarVida()
-		self.encontrarVidaPerdida().marcarComoRecuperada()
-	}
-	method validarGanarVida(){
-		if(!self.hayAlgunaVidaPerdida()){
-			self.error("Tengo las vidas llenas")
-		}
-	}
-	method hayAlgunaVidaPerdida() = vidas.any({vida => vida.estaPerdida()})
-	method encontrarVidaPerdida() = vidas.filter({vida => vida.estaPerdida()}).last()
-	*/
 }
 
 //Objetos de tipo estadoDeVida que son usados por salud

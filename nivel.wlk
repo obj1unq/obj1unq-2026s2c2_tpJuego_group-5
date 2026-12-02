@@ -22,12 +22,13 @@ object nivel1 inherits Nivel {
     override method fondo() = fondoNivel1
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [1, 2, 3, 4],
-        tiempoDeEspera = 3000,
+        tiempoDeEspera = 1000,
         tipoDeFabrica = new FabricaMixta(fabricas = [fabricaDeAutos, fabricaDeCamiones])        // la fabrica solo es de autos y camiones
     )
     override method cantidadDeCarriles() = 4
     override method objetivo() = unq_Puerta
     override method siguienteEtapa() = presentacionNivel2
+    override method salida() = unq_Puerta
 }
 
 object presentacionNivel2 inherits Presentacion {
@@ -44,7 +45,7 @@ object nivel2 inherits Nivel {
     override method fondo() = fondoNivel1
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [ 1, 2, 3, 4],
-        tiempoDeEspera = 1000,
+        tiempoDeEspera = 800,
         tipoDeFabrica = new FabricaMixta(fabricas = [fabricaDeAutos, fabricaDeCamiones, fabricaDeMotos, fabricaDeColectivos])        //la fabrica es de motos, autos, camiones y colectivos
     )
     override method cantidadDeCarriles() = 3
@@ -52,6 +53,7 @@ object nivel2 inherits Nivel {
     override method siguienteEtapa() = presentacionNivel3
     override method spawnAlumno() = game.at(5,6) 
     override method objetivo() = apuntes
+    override method salida() = unq_Puerta
     
 }
 
@@ -64,15 +66,25 @@ object nivel3 inherits Nivel {
     override method fondo() = fondoNivel3
     override method generadorDeCarriles() = new Generador(
         filasDisponibles = [2, 3, 4, 5],
-        tiempoDeEspera = 3000,
+        tiempoDeEspera = 500,
         tipoDeFabrica = fabricaDePersonas   
     )
     override method cantidadDeCarriles() = 4
-    override method siguienteEtapa() = pantallaFinal
+    override method siguienteEtapa() = presentacionFinal
     override method objetivo() = puerta_Aula
-   
     override method configurar(){
         super()
         cronometro.iniciar()
     }
+    override method salida() = puerta_Aula
+}
+
+object presentacionFinal inherits Presentacion{
+    override method fondo() = pantallaFinal
+    override method siguienteEtapa() = menuPrincipal
+}
+
+object pantallaTiempoAgotado inherits Presentacion{
+     override method fondo() = fondoTiempoAgotado
+      override method siguienteEtapa() = presentacionNivel3
 }
