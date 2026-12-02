@@ -13,14 +13,12 @@ object alumno {
     var property position = game.at(4,0)
     var property salida = unq_Puerta
     var controles = controlesNormales
-    var estado = vivo
-    var spawn = game.at(4,0)
+    var property estado = vivo
+    var property spawn = game.at(4,0)
     var property objetivo = unq_Puerta  
 	var tieneParaguas = false                               //se agrego para configurar el paraguas
     var paraguasAbierto = false                             //se agrego para configurar el paraguas
 
-
-    method estado(_estado)  {estado =  _estado}  
     method image() = "estudiante" + self.sufijoParaguas() + "_" + estado.cuantasVidasHay() + "vida.png"
 
     // no existe estudianteParaguas_0vida.png, asi que sin vidas se muestra el personaje normal
@@ -37,11 +35,6 @@ object alumno {
     method alternarParaguas() {
         if (tieneParaguas) { paraguasAbierto = !paraguasAbierto }                               //hasta aca necesita para implementar el paraguas
     }
-    
-    
-    method descontarVida(){
-		estado.vidaActual()
-	}
 
 	method anunciarDerrota() {
         game.say(self, "me morí") 
@@ -53,8 +46,6 @@ object alumno {
         controles = controlesNormales
         self.volverAlInicio()
     }
-
-    method spawn(_spawn) {spawn = _spawn} 
 
 	method volverAlInicio() {position = spawn}
 

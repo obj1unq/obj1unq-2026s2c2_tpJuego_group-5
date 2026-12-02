@@ -11,6 +11,7 @@ class EstadoPersonaje{
     method cuantasVidasHay() = vida.cuantasVidasHay()
     method opuesto()
 	method reiniciar()
+	method perderVidas(alumno,vidasPerdidas)
 }
 
 object vivo inherits EstadoPersonaje {
@@ -25,7 +26,7 @@ object vivo inherits EstadoPersonaje {
         vida.recuperarTodas()
     }
 
-	method perderVidas(alumno,vidasPerdidas) {
+	override method perderVidas(alumno,vidasPerdidas) {
 		if (self.cuantasVidasHay() <= vidasPerdidas) {
 			vida.perderTodas()
 			alumno.anunciarDerrota()
@@ -45,6 +46,7 @@ object muerto inherits EstadoPersonaje {
 		alumno.estado(vivo)
 		vida.recuperarTodas()
 	}
+	override method perderVidas(alumno,vidasPerdidas){}
 }
 
 
