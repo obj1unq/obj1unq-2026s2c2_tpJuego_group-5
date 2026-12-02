@@ -111,17 +111,23 @@ describe "Nuestro makakito - vidas y atropellos" {
 		assert.equals("estudiante_3vida.png", alumno.image())
 	}
 
-	test "ser atropellado por un vehiculo de dano 1 descuenta una vida y vuelve al inicio" {
+	test "ser atropellado por un vehiculo de dano 1 descuenta una vida" {
+    alumno.serAtropelladoPorVehiculo(1)
+    assert.equals("estudiante_2vida.png", alumno.image())
+	}
+
+	test "chocar con un auto descuenta una vida y devuelve al alumno al inicio" {
 		alumno.position(game.at(4, 3))
-		alumno.serAtropelladoPorVehiculo(1)
+		alumno.interactuar(new Auto(carril = carrilDerecha))
 		assert.equals("estudiante_2vida.png", alumno.image())
 		assert.equals(game.at(4, 0), alumno.position())
 	}
 
-	test "ser atropellado por un vehiculo de dano 2 descuenta dos vidas" {
-		alumno.serAtropelladoPorVehiculo(2)
-		assert.equals("estudiante_1vida.png", alumno.image())
-		assert.equals(game.at(4, 0), alumno.position())
+	test "chocar con una moto descuenta una vida pero no lo devuelve al inicio" {
+		alumno.position(game.at(4, 3))
+		alumno.interactuar(new Moto(carril = carrilDerecha))
+		assert.equals("estudiante_2vida.png", alumno.image())
+		assert.equals(game.at(4, 3), alumno.position())
 	}
 
 	test "nuestro makakito sigue pudiendose mover despues de un atropello que no lo mata" {
