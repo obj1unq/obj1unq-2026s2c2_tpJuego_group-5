@@ -70,7 +70,7 @@ object arriba inherits Direccion {
     override method puedeAvanzarParaAlumno(posicion) = posicion.y() < 6
     override method limiteSuperiorParaAlumno(posicion) =
         posicion.y() == 5 && (posicion.x().between(0, 4) || posicion.x().between(6, 9))
-         override method opuesto() = abajo
+        override method opuesto() = abajo
 }
 object abajo inherits Direccion {
     override method nombre() = "abajo"

@@ -96,7 +96,7 @@ object alumno {
     }
 
     method irAlBorde(direccion){
-       position = game.at(direccion.posicionInicial().opuseto(), position.y())
+       position = game.at(direccion.opuesto().posicionInicial(), position.y())
     }
 
     method irAPosicionAleatoria() {                                    
