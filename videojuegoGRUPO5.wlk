@@ -168,17 +168,14 @@ method position()
 }
 
 class Puerta inherits Objetivo {
-    var llegando = false
     override method interaccion(macaquito) {
-        if (macaquito.objetivo() == self && !llegando) {
-            llegando = true
+        if (macaquito.objetivo() == self && self.llego(macaquito)) {
             game.say(macaquito, self.mensajeDeLlegada())
-            game.schedule(1500, { =>
-                llegando =  false
-                gestorDeEtapas.avanzar()
-            })
+            game.schedule(1500, {gestorDeEtapas.avanzar()})
         }
     }
+
+    method llego(macaquito) = macaquito.position() == self.position() 
 }
 
 object unq_Puerta inherits Puerta {
