@@ -78,3 +78,7 @@ object fabricaDeColectivos {
 object fabricaDeCamiones {
     method nuevoVehiculoPara(carril) = new Camion(carril = carril)
 }
+
+object fabricaDePersonas {
+    method nuevoVehiculoPara(carril) = new Persona(carril = carril, modelo = [2, 3, 4, 5].anyOne())       //crea personas no vehiculos
+}

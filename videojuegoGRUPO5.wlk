@@ -11,6 +11,7 @@ import juego.*
 
 object alumno {
     var property position = game.at(4,0)
+    var controles = controlesNormales
     var estado = vivo
     var property spawn = game.at(4,0)
     var property objetivo = unq_Puerta  
@@ -48,6 +49,7 @@ object alumno {
 
      method empezarEn(posicion) {
         spawn = posicion
+        controles = controlesNormales
         self.volverAlInicio()
     } 
 
@@ -55,19 +57,22 @@ object alumno {
 
 
 	method mover(direccion) {
-        estado.mover(self, direccion)
+        estado.mover(self, controles.mover(direccion))
     }
+
+    method invertirControles() { controles = controles.alternar() } 
 	
 
     method reinicio() {
         estado.reiniciar()
+        controles = controlesNormales
         self.volverAlInicio()
     }
 	//interacciones con colisiones:
 	method interactuar(algo){
 		algo.interaccion(self)
     }
-    //interaccion con vehiculo: serAtropelladoPorVehiculo
+     //interaccion con vehiculo: serAtropelladoPorVehiculo
     method serAtropelladoPorVehiculo(vidasPerdidas) {
 		estado.perderVidas(self,vidasPerdidas)
 	}
@@ -76,7 +81,22 @@ object alumno {
     method interaccionConObjetoEstetico(){}
     //interacciones futuras:
 
+   method serContenidoPorMultitud(cantidadTiempo){
+        cronometro.perderTiempo(cantidadTiempo)
+    }
+
+    method irAlBorde(direccion){
+       position = game.at(direccion.opuesto().posicionInicial(), position.y())
+    }
+
+    method irAPosicionAleatoria() {                                    
+        position = game.at(0.randomUpTo(game.width()).truncate(0),
+                           0.randomUpTo(unq_Puerta.position().y()).truncate(0)
+        )
+
+    }
 }
+
 
 
 // =====================================================================
