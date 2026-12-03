@@ -168,15 +168,32 @@ method position()
 }
 
 class Puerta inherits Objetivo {
-    override method interaccion(macaquito) {
-        if (self.llegoALaPuerta(macaquito)) {
-            game.say(macaquito, self.mensajeDeLlegada())
-            game.schedule(1500, {gestorDeEtapas.avanzar()})
+    var estado = sinLlegar
+     override method interaccion(macaquito) {
+        if (macaquito.objetivo() == self) {
+            estado.efecto(self, macaquito)
         }
     }
 
-    method llegoALaPuerta(macaquito) = macaquito.position() == self.position() && macaquito.objetivo() == self
-    //me interesa saber que llegó a la puerta solamente cuando es su objetivo entonces verifico los 2 juntos
+    method llegando(macaquito) {
+        estado = llega
+        game.say(macaquito, self.mensajeDeLlegada())
+        game.schedule(1500, { => self.llego() })
+    }
+
+    method llego() {
+        estado = sinLlegar                   // queda lista por si se vuelve a jugar el nivel
+        gestorDeEtapas.avanzar()
+    }
+    
+}
+
+object sinLlegar {
+    method efecto(puerta, macaquito) { puerta.llegando(macaquito) }
+}
+
+object llega {
+    method efecto(puerta, macaquito) {}    
 }
 
 object unq_Puerta inherits Puerta {
@@ -188,3 +205,4 @@ object puerta_Aula inherits Puerta {
     override method position() = game.at(5, 8)
     override method mensajeDeLlegada() = "¡Llegué al Aula!"
 }
+
